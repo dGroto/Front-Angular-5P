@@ -1,0 +1,32 @@
+<h2 class="titulo">Lista de Usuários</h2>
+
+<table class="tabela">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (usuario of usuarios; track usuario.id) {
+    <tr>
+      <td>{{ usuario.nome }}</td>
+      <td class="username"> &#64;{{ usuario.username }}</td>
+      <td>{{ usuario.email }}</td>
+      <td>{{ usuario.role }}</td>
+      <td class="acoes">
+        <button class="btn-editar" >Editar</button>
+        <button (click)="deletar(usuario.id!)" class="btn-excluir" >Excluir</button>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="4" class="vazio">Nenhum usuário encontrado.</td>
+    </tr>
+    }
+  </tbody>
+</table>

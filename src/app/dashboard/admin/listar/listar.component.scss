@@ -1,0 +1,101 @@
+.titulo {
+  font-size: 22px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 0.5px solid #e0e0e0;
+
+  thead tr {
+    background: #b1a0bf;
+    border-bottom: 0.5px solid #e0e0e0;
+
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1c1c1c;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 0.5px solid #fbfafa;
+    transition: background 0.15s;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: #fafafa;
+    }
+
+    td {
+      padding: 14px 16px;
+      color: #1a1a1a;
+      vertical-align: middle;
+
+      &.username {
+        color: #1a1a1a;
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-editar {
+  background: transparent;
+  border: 0.5px solid #6412b7;
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6412b7;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    background: #896ca6;
+    color: #ffffff;
+  }
+}
+
+.btn-excluir {
+  background: transparent;
+  border: 0.5px solid #e24b4a;
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e24b4a;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    background: #d17f7f;
+    color: white;
+  }
+}
+
+.vazio {
+  text-align: center;
+  padding: 2rem;
+  color: #aaa;
+  font-size: 14px;
+}

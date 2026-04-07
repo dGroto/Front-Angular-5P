@@ -1,0 +1,96 @@
+/* ===============================
+   BOTÃO MENU (HAMBURGUER)
+================================ */
+.btn-menu {
+  background: transparent;
+  border: none;
+  color: #000;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-menu i {
+  color: #000;
+}
+
+.btn-menu:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+}
+
+.btn-menu:focus,
+.btn-menu:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ===============================
+   SIDENAV
+================================ */
+.custom-sidenav {
+  width: 260px;
+  height: calc(100vh - 58px); /* altura total menos header */
+  position: fixed;
+  top: 58px;
+  left: 0;
+  background-color: #ffffff;
+  z-index: 1040;
+
+  transform: translateX(-100%); /* escondida por padrão */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Quando visível */
+.custom-sidenav.active {
+  transform: translateX(0);
+}
+
+/* ===============================
+   LINKS DA SIDENAV
+================================ */
+.nav-link-custom {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  border-left: 4px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link-custom i {
+  color: #000;
+}
+
+.nav-link-custom:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #000;
+}
+
+/* ===============================
+   DIVISOR INFERIOR
+================================ */
+.custom-sidenav .border-top {
+  border-top: 1px solid #d6d6d6 !important;
+}
+
+/* ===============================
+   CONTEÚDO PRINCIPAL
+================================ */
+.main-content {
+  margin-top: 58px;
+  margin-left: 0;
+  min-height: calc(100vh - 58px);
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+
+/* Quando sidenav estiver aberta */
+.main-content:not(.full-width) {
+  margin-left: 260px;
+}
+
+
