@@ -12,14 +12,14 @@ import { jwtDecode, JwtPayload } from 'jwt-decode';
 export class LoginService {
 
   http = inject(HttpClient);
-  API = 'http://localhost:8080/api/login';
+  API = 'https://backend.dua.dev.br:8443/backend/auth/login';
 
 
   constructor() { }
 
 
   logar(login: Login): Observable<string> {
-    return this.http.post<string>(`${this.API}/logar`, login, {responseType: 'text' as 'json'});
+    return this.http.post<string>(this.API, login, { responseType: 'text' as 'json' });
   }
 
   addToken(token: string) {
@@ -32,9 +32,9 @@ export class LoginService {
 
   getToken() {
     if (typeof window !== 'undefined') {
-    return localStorage.getItem('token');
-  }
-   return null;
+      return localStorage.getItem('token');
+    }
+    return null;
   }
 
   jwtDecode() {
@@ -52,7 +52,7 @@ export class LoginService {
     else
       return false;
   }
-  
+
   getUsuarioLogado() {
     return this.jwtDecode() as Usuario;
   }

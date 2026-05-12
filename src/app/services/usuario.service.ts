@@ -7,28 +7,28 @@ import { Usuario } from '../models/usuario';
 })
 export class UsuarioService {
 
-  private apiAuth = 'http://localhost:8080/auth';
-  private api = 'http://localhost:8080/usuarios';
+  private apiAuth = 'https://backend.dua.dev.br:8443/backend/auth';
+  private api = 'https://backend.dua.dev.br:8443/backend/usuarios';
 
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
 
- save(usuario: Usuario) {
-  return this.http.post<string>(`${this.apiAuth}/cadastrar`, usuario,  { responseType: 'text' as 'json' });
-}
+  save(usuario: Usuario) {
+    return this.http.post<string>(`${this.apiAuth}/cadastrar`, usuario, { responseType: 'text' as 'json' });
+  }
 
   listar() {
     return this.http.get<Usuario[]>(`${this.api}/findAll`);
   }
 
- 
 
 
-delete(id: number) {
-  return this.http.delete(`${this.api}/delete/${id}`, {
-    responseType: 'text'
-  });
-}
+
+  delete(id: number) {
+    return this.http.delete(`${this.api}/delete/${id}`, {
+      responseType: 'text'
+    });
+  }
 
 }
